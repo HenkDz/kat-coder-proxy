@@ -1,0 +1,68 @@
+{
+  "name": "kat-coder-proxy",
+  "version": "1.1.0",
+  "description": "A secure compatibility proxy for OpenAI-compatible clients to communicate with Streamlake KAT-Coder API",
+  "main": "dist/proxy.js",
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "tsc --project tsconfig.json",
+    "start": "npm run start:node",
+    "start:node": "npm run build && node dist/proxy.js",
+    "start:bun": "bun run proxy.ts",
+    "dev": "ts-node --transpile-only proxy.ts",
+    "setup": "node install.js",
+    "test": "echo \"No tests specified\" && exit 0",
+    "lint": "echo \"No linter configured\" && exit 0"
+  },
+  "keywords": [
+    "proxy",
+    "openai",
+    "kat-coder",
+    "streamlake",
+    "api",
+    "sse",
+    "server-sent-events",
+    "zed",
+    "ai",
+    "chat-completion"
+  ],
+  "author": {
+    "name": "KAT-Coder Proxy Contributors",
+    "email": "noreply@example.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/kat-coder-proxy.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/kat-coder-proxy/issues"
+  },
+  "homepage": "https://github.com/your-username/kat-coder-proxy#readme",
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "os": [
+    "win32",
+    "darwin",
+    "linux"
+  ],
+  "dependencies": {
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.7",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  },
+  "files": [
+    "dist",
+    "proxy.ts",
+    "README.md",
+    "LICENSE",
+    ".env.example",
+    "install.js"
+  ],
+  "preferGlobal": false,
+  "private": false
+}
