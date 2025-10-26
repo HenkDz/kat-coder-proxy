@@ -210,12 +210,14 @@ Debug mode shows:
 ## 🛠️ API Endpoints
 
 ### Main Chat Endpoint
+
 - **URL**: `/v1/chat/completions`
 - **Method**: `POST`
 - **Format**: OpenAI-compatible
 - **Features**: Streaming and non-streaming support
 
 ### Health Check Endpoint
+
 - **URL**: `/health` or `/status`
 - **Method**: `GET`
 - **Returns**: Server status and usage statistics
@@ -250,18 +252,22 @@ curl -X POST http://localhost:3530/v1/chat/completions \
 ### Common Issues
 
 #### "KAT_API_KEY environment variable is required"
+
 **Cause**: No API key provided in environment
 **Solution**: Create `.env` file with your KAT-Coder API key
 
 #### "Connection Refused"
+
 **Cause**: Proxy server not running
 **Solution**: Start with `npm start` or `node proxy.js`
 
 #### "Invalid API Key"
+
 **Cause**: Incorrect or expired API key
 **Solution**: Update KAT_API_KEY in your `.env` file
 
 #### Request Timeout
+
 **Cause**: Network issues or API rate limits
 **Solution**: Check connection and API usage limits
 
@@ -293,12 +299,14 @@ kat-coder-proxy/
 ### Running as a Service
 
 #### Windows Service
+
 ```bash
 npm install -g node-windows
 # Create service using provided scripts
 ```
 
 #### Linux Systemd
+
 ```bash
 # Create systemd service file
 sudo nano /etc/systemd/system/kat-coder-proxy.service
@@ -329,16 +337,19 @@ docker run -d -p 3530:3530 --env-file .env kat-coder-proxy
 ## 🔒 Security Considerations
 
 ### Input Validation
+
 - Request size limited to 10MB
 - Model name format validation
 - JSON parsing with error handling
 
 ### Network Security
+
 - Configurable timeouts
 - CORS headers for web clients
 - No exposed sensitive information in error messages
 
 ### Logging Security
+
 - API keys masked in logs
 - Configurable log levels
 - No sensitive data in debug output
